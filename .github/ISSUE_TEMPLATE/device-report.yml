@@ -1,0 +1,42 @@
+name: Device report
+description: Share how LocalLLMKit runs on your device. This data makes `.auto` better for everyone.
+title: "Device report: <device> / <model>"
+labels: ["device-report"]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: For example iPhone 15 Pro (iPhone16,1), 8 GB
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS version
+      placeholder: iOS 26.2
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model `.auto` picked
+      placeholder: Qwen3 4B
+    validations:
+      required: true
+  - type: input
+    id: speed
+    attributes:
+      label: Real speed (tokens/s)
+      description: Rough is fine. Count words in a long reply and divide by seconds, then multiply by ~1.3.
+  - type: dropdown
+    id: stable
+    attributes:
+      label: Did it run without being killed by iOS?
+      options: ["Yes", "No, it crashed or was killed", "Only with the increased memory limit entitlement"]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

@@ -1,0 +1,22 @@
+name: Bug
+description: Something doesn't work
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Code or steps to reproduce
+      render: swift
+  - type: input
+    id: env
+    attributes:
+      label: Xcode, OS and device
+      placeholder: Xcode 27.2, iOS 26.2, iPhone 16 Pro
+    validations:
+      required: true
