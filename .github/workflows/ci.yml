@@ -7,12 +7,13 @@ on:
 
 jobs:
   test:
-    runs-on: macos-15
+    # MLX needs Swift 6.3+, which ships with Xcode 26.4 and later.
+    # The macos-26 image defaults to Xcode 26.6.
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
-      - uses: maxim-lobanov/setup-xcode@v1
-        with:
-          xcode-version: latest-stable
+      - name: Show Xcode
+        run: xcodebuild -version && swift --version
       - name: Metal toolchain
         run: xcodebuild -downloadComponent MetalToolchain
       - name: Tests

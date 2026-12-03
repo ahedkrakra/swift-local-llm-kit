@@ -1,6 +1,6 @@
 # LocalLLMKit
 
-[![Swift 6.2](https://img.shields.io/badge/Swift-6.2-orange.svg)](https://swift.org)
+[![Swift 6.3](https://img.shields.io/badge/Swift-6.3-orange.svg)](https://swift.org)
 [![Platforms](https://img.shields.io/badge/platforms-iOS%2017%20%7C%20macOS%2014%20%7C%20visionOS%201-blue.svg)](#requirements)
 [![SPM](https://img.shields.io/badge/SPM-compatible-brightgreen.svg)](#installation)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)](LICENSE)
@@ -50,7 +50,7 @@ Adding on-device AI to an app today means wiring up a runtime, a model downloade
 
 | | Minimum |
 |---|---|
-| Xcode | 26 |
+| Xcode | 26.4 (Swift 6.3) |
 | iOS / macOS / visionOS | 17 / 14 / 1 |
 | Apple Intelligence backend | iOS 26 / macOS 26 on a supported device, with Apple Intelligence turned on |
 | MLX backend | A real device with an Apple GPU. **The Simulator can't run MLX models.** |
@@ -364,6 +364,7 @@ Weights are downloaded at runtime from [mlx-community](https://huggingface.co/ml
 
 | Problem | Fix |
 |---|---|
+| `incompatible tools version (6.3.0)` when resolving packages | MLX needs Swift 6.3. Update to Xcode 26.4 or later. |
 | Build fails while compiling `.metal` files | Xcode 26+ ships the Metal compiler separately. Run `xcodebuild -downloadComponent MetalToolchain` once. |
 | `Macro "MLXHuggingFaceMacros" must be enabled` | Click the error in Xcode, then **Trust & Enable** |
 | `swift build` / `swift test` fails on Metal | Use Xcode or `xcodebuild`. The SwiftPM command line can't compile MLX's Metal shaders. |

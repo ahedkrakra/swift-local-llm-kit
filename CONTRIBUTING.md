@@ -11,7 +11,7 @@ Thanks for helping. Three ways to contribute, from easiest to most involved:
 ```bash
 git clone https://github.com/ahedkrakra/swift-local-llm-kit
 cd swift-local-llm-kit
-xcodebuild -downloadComponent MetalToolchain   # once, Xcode 26+
+xcodebuild -downloadComponent MetalToolchain   # once, Xcode 26.4+
 open Package.swift                             # click "Trust & Enable" for the MLX macros
 ```
 
