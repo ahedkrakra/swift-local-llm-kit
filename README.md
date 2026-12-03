@@ -28,10 +28,8 @@ LLMChatView(model: .auto)
 - [How `.auto` picks a model](#how-auto-picks-a-model)
 - [Built-in models](#built-in-models)
 - [Demo app](#demo-app)
-- [Shipping checklist](#shipping-checklist)
 - [Troubleshooting](#troubleshooting)
 - [Architecture](#architecture)
-- [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -362,13 +360,6 @@ Weights are downloaded at runtime from [mlx-community](https://huggingface.co/ml
 2. Target **ChatDemo** → Signing & Capabilities → pick your Team.
 3. Choose your iPhone and press Run.
 
-## Shipping checklist
-
-- [ ] **Add the Increased Memory Limit capability** (`com.apple.developer.kernel.increased-memory-limit`). iOS then lets the app use more memory, so `.auto` can pick a bigger model. The demo app has it.
-- [ ] **Tell users about the download** before they start a chat. Models are 0.4–4.6 GB.
-- [ ] **Show model licenses.** Each `ModelSpec` has a `license` field. Llama and Gemma have their own terms.
-- [ ] **Test on your oldest supported device.** That's where memory limits bite.
-
 ## Troubleshooting
 
 | Problem | Fix |
@@ -398,15 +389,6 @@ LocalLLMKitCore (pure Swift, no dependencies)
 ├── ModelSelector       ranks models, picks the best one
 └── LLMBackend          protocol + EchoBackend
 ```
-
-## Roadmap
-
-- [ ] Tool calling with a simple Swift API
-- [ ] Save conversations across app launches
-- [ ] Measured speeds from device reports in the catalog
-- [ ] Theming for `LLMChatView`
-- [ ] Image input for vision models
-- [ ] Cancel and resume downloads
 
 ## Contributing
 
